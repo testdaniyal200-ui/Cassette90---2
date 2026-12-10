@@ -1,0 +1,32 @@
+{
+  "logical_panel": [1536, 1024],
+  "raster_scale": 2,
+  "initial_editor": [960, 640],
+  "resizing": {"aspect_ratio": 1.5, "minimum": [720,480], "maximum": [1536,1024]},
+  "fixed_layers_back_to_front": [
+    {"asset":"shell.png","bounds":[0,0,1536,1024]},
+    {"asset":"paper.png","bounds":[0,0,1536,1024]},
+    {"asset":"stripes.png","bounds":[0,0,1536,1024]},
+    {"asset":"title_wordmark.png","bounds":[0,0,1536,1024]},
+    {"asset":"control_print.png","bounds":[0,0,1536,1024]},
+    {"asset":"bottom_molding.png","bounds":[0,0,1536,1024]},
+    {"asset":"screw.png","instances":[[18,24,74,74],[1444,24,74,74],[18,909,74,74],[1444,909,74,74]]},
+    {"asset":"window_bezel.png","bounds":[421,309,700,278]},
+    {"asset":"tape_windings.png","bounds":[446,333,650,230]},
+    {"asset":"knob_shadow.png","instances":[[116,308,260,260],[1161,308,260,260]]},
+    {"asset":"slider_track.png","bounds":[505,639,626,54]}
+  ],
+  "runtime_layers_back_to_front": [
+    {"asset":"panel_fixed.png","bounds":[0,0,1536,1024],"derived_from":"fixed_layers_back_to_front"},
+    {"asset":"reel.png","instances":[[454,343,210,210],[874,343,210,210]],"pivots":[[559,448],[979,448]],"animation":"transport or input envelope"},
+    {"asset":"glass.png","bounds":[446,333,650,230]},
+    {"asset":"knob_body.png","instances":[[131,323,230,230],[1176,323,230,230]]},
+    {"asset":"knob_pointer.png","pivots":[[246,438],[1291,438]],"rotation_degrees":[-135,135],"parameters":["warmth","mix"]},
+    {"asset":"slider_thumb.png","size":[110,100],"pivot_travel":[[527,671],[1113,671]],"parameter":"wear"}
+  ],
+  "controls": [
+    {"id":"wear","range":[0,1],"default":0.25,"display_scale":[0,10],"hit_bounds":[527,621,586,90]},
+    {"id":"warmth","range":[0,1],"default":0.35,"display_scale":[0,10],"hit_bounds":[116,308,260,260]},
+    {"id":"mix","range":[0,1],"default":0.70,"display_scale":[0,100],"hit_bounds":[1161,308,260,260]}
+  ]
+}

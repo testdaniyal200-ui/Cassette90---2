@@ -1,0 +1,32 @@
+PASS: dry path is sample-exact after reported latency
+PASS: zero wear and warmth wet is transparent
+PASS: silence stays silent at maximum settings
+PASS: wear reduces high-frequency energy
+PASS: wear changes pitch period
+PASS: warmth generates third harmonic
+PASS: stereo modulation and fast automation remain finite and bounded
+PASS: block partition does not change deterministic DSP
+PASS: dry path is sample-exact after reported latency
+PASS: zero wear and warmth wet is transparent
+PASS: silence stays silent at maximum settings
+PASS: wear reduces high-frequency energy
+PASS: wear changes pitch period
+PASS: warmth generates third harmonic
+PASS: stereo modulation and fast automation remain finite and bounded
+PASS: block partition does not change deterministic DSP
+PASS: dry path is sample-exact after reported latency
+PASS: zero wear and warmth wet is transparent
+PASS: silence stays silent at maximum settings
+PASS: wear reduces high-frequency energy
+PASS: wear changes pitch period
+PASS: warmth generates third harmonic
+PASS: stereo modulation and fast automation remain finite and bounded
+PASS: block partition does not change deterministic DSP
+PASS: dry path is sample-exact after reported latency
+PASS: zero wear and warmth wet is transparent
+PASS: silence stays silent at maximum settings
+PASS: wear reduces high-frequency energy
+PASS: wear changes pitch period
+PASS: warmth generates third harmonic
+PASS: stereo modulation and fast automation remain finite and bounded
+PASS: block partition does not change deterministic DSP

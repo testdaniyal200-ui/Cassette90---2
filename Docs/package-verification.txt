@@ -1,0 +1,6 @@
+PASS: 17 asset dimensions and SHA-256 checksums verified.
+PASS: Six embedded runtime asset names and CMake paths resolve.
+PASS: Layout asset references resolve.
+PASS: Workflow YAML contains two jobs.
+PASS: 32 recorded DSP assertions.
+Native JUCE build and DAW inspection: NOT VERIFIED.

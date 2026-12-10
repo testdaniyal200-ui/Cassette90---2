@@ -1,0 +1,121 @@
+{
+  "bottom_molding.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "e8798cb60139384a2ffe0c7c5d79723c41190c859a021f3a7f88499bfda41cc2"
+  },
+  "control_print.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "18eb4701892ffc2830f551ded8f9665e05241babd86a2ded8f411889af82c546"
+  },
+  "glass.png": {
+    "dimensions": [
+      1300,
+      460
+    ],
+    "sha256": "a4a76e7b9b43384af028aa73a3ea9ef86bbb443b8de249cd91d908167a4debfa"
+  },
+  "knob_body.png": {
+    "dimensions": [
+      460,
+      460
+    ],
+    "sha256": "9ff2e3d4f1c32b67e69cccfd4df2b02fb33457eb5eab16a41c4c4dea7fa5f788"
+  },
+  "knob_pointer.png": {
+    "dimensions": [
+      460,
+      460
+    ],
+    "sha256": "d808f2a2cb8454ffede7def121ae9264a5bd241f5d83354c1cccab49f835c25b"
+  },
+  "knob_shadow.png": {
+    "dimensions": [
+      520,
+      520
+    ],
+    "sha256": "f8faf486764b741f5a0c1f932f36a131482a35cc54326abc64149360ce522c13"
+  },
+  "panel_fixed.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "e6a626ca68c423902d188837eb157692902e0c06758357c73f3acd72b8647814"
+  },
+  "paper.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "d2647883b3c12d87d4e650cc49b3323aeb24785b27a6a22f5642bae8b3933947"
+  },
+  "reel.png": {
+    "dimensions": [
+      420,
+      420
+    ],
+    "sha256": "647894d385f0231cdf97dc2865f80d765ee30b04c18c438a589cb6aebaf8fb88"
+  },
+  "screw.png": {
+    "dimensions": [
+      148,
+      148
+    ],
+    "sha256": "69d63967a9d05e7954c018b845b3b962f1c892a54b9e6e5ffbc961125fb19c9b"
+  },
+  "shell.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "6bf5bd9122119f0fbd27e2112415e6d6677fc333932c33ca7d6612d29a91d1c4"
+  },
+  "slider_thumb.png": {
+    "dimensions": [
+      220,
+      200
+    ],
+    "sha256": "daafb12e2bcc91ef0ab968c2692b9cf85c39216753f1c368f27ea2b249de751f"
+  },
+  "slider_track.png": {
+    "dimensions": [
+      1252,
+      108
+    ],
+    "sha256": "c8498dbc75692270b801b0c423422393c43d952ae4af6ab2b945c773ab87aaac"
+  },
+  "stripes.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "b57e224162acc75c08f7492dc87574dffe49334b98caabc664285f28702650e1"
+  },
+  "tape_windings.png": {
+    "dimensions": [
+      1300,
+      460
+    ],
+    "sha256": "6df028f2df64507d1cd076b722c8a5dad0557d55e6d110bcf4c64011b4ffe28d"
+  },
+  "title_wordmark.png": {
+    "dimensions": [
+      3072,
+      2048
+    ],
+    "sha256": "eb309c769989d10cc2baeec0157f093cfda0f8d1cf61ecb86d77050ca4473157"
+  },
+  "window_bezel.png": {
+    "dimensions": [
+      1400,
+      556
+    ],
+    "sha256": "99c45c72794c3f57377629945c13463d79fc633d6842eff7fdeb3ecdfaec3ad6"
+  }
+}
