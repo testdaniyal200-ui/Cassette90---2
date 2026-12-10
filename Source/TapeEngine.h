@@ -19,10 +19,11 @@ class TapeEngine {
     static float random(uint32_t& s) noexcept {s^=s<<13;s^=s>>17;s^=s<<5;return float(s>>8)*(1.f/16777216.f);}
     static float sat(float x,float w) noexcept {const float d=1.f+3.0f*w;const float z=std::clamp(x*d,-12.f,12.f);const float y=std::tanh(z)/d;return x+(y-x)*w;}
     float read(const Channel& c,double delay) const noexcept {
-        double p=double(pos)-delay; if(p<0)p+=length; int i=static_cast<int>(p);float f=static_cast<float>(p-i);int j=(i+1==length)?0:i+1;return c.delay[i]+(c.delay[j]-c.delay[i])*f;
+        double p=double(pos)-delay; if(p<0)p+=length; if(p<0)p=0; if(p>=length)p=length-1; int i=static_cast<int>(p);float f=static_cast<float>(p-i);int j=(i+1==length)?0:i+1;return c.delay[i]+(c.delay[j]-c.delay[i])*f;
     }
 public:
     void prepare(double sampleRate,int channels,Params p={}) {
+        if(!std::isfinite(sampleRate))sampleRate=48000.;
         sr=std::clamp(sampleRate,8000.,384000.);count=std::clamp(channels,1,2);
         latency=int(std::round(sr*.012));length=std::max(32,int(std::ceil(sr*.025))+4);
         for(auto& c:ch)c.delay.assign(size_t(length),0.f);

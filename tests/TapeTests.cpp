@@ -1,6 +1,7 @@
 #include "TapeEngine.h"
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <vector>
 #include <cstdlib>
 using cassette::TapeEngine;using cassette::Params;
@@ -18,4 +19,6 @@ int main(){for(double sr:{44100.,48000.,96000.,192000.}){
     e.reset({0,1,1});wet=low;run(e,wet,{0,1,1});double h3=0,h3c=0;for(int i=int(sr);i<n;++i){h3+=wet[i]*std::sin(2*pi*1320*i/sr);h3c+=wet[i]*std::cos(2*pi*1320*i/sr);}check(std::hypot(h3,h3c)/(n-int(sr))*2>.004,"warmth generates third harmonic");
     e.prepare(sr,2,{0,0,0});auto l=low,r=low;for(auto& v:r)v=-v;for(int i=0;i<n;i+=31){float* a[]={l.data()+i,r.data()+i};e.process(a,2,std::min(31,n-i),{float(i%997)/997.f,1.f,float(i%503)/503.f});}bool good=true;for(int i=0;i<n;++i)good&=std::isfinite(l[i])&&std::isfinite(r[i])&&std::abs(l[i])<2&&std::abs(r[i])<2;check(good,"stereo modulation and fast automation remain finite and bounded");
     e.prepare(sr,1,{.8f,.3f,.6f});auto a=low,b=low;run(e,a,{.8f,.3f,.6f},64);e.reset({.8f,.3f,.6f});run(e,b,{.8f,.3f,.6f},511);check(a==b,"block partition does not change deterministic DSP");
+    e.prepare(sr,2,{1,1,1});auto nl=low,nr=low;for(int i=0;i<n;++i){nl[i]=(i%3==0)?std::numeric_limits<float>::quiet_NaN():(i%3==1?std::numeric_limits<float>::infinity():low[i]);nr[i]=-nl[i];}for(int i=0;i<n;i+=64){float* a[]={nl.data()+i,nr.data()+i};e.process(a,2,std::min(64,n-i),{1,1,1});}bool finite=true;for(int i=0;i<n;++i)finite&=std::isfinite(nl[i])&&std::isfinite(nr[i]);check(finite,"non-finite input stays finite");
+    e.prepare(sr,1,{.8f,.3f,.6f});auto c=low,d=low;run(e,c,{.8f,.3f,.6f},1);e.reset({.8f,.3f,.6f});run(e,d,{.8f,.3f,.6f},1024);check(c==d,"single-sample blocks are deterministic");
 }return 0;}

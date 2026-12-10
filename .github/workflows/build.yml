@@ -48,17 +48,32 @@ jobs:
         run: |
           cmake --build build --config Release --parallel 2 --target Cassette90DSPTests Cassette90_AU
           ctest --test-dir build -C Release --output-on-failure
-      - name: Verify universal AU and validate
+      - name: Verify AU bundle and universal binary
         run: |
           set -euo pipefail
           bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
           bin="$bundle/Contents/MacOS/Cassette 90"
           test -f "$bin"
+          file "$bin"
+          lipo -info "$bin"
           lipo -verify_arch arm64 x86_64 "$bin"
+      - name: Ad-hoc sign AU
+        run: |
+          set -euo pipefail
+          bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
           codesign --force --deep --sign - "$bundle"
+          codesign -dv "$bundle" 2>&1 || true
+      - name: Install and validate AU (auval)
+        run: |
+          set -euo pipefail
+          bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
           mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
           ditto "$bundle" "$HOME/Library/Audio/Plug-Ins/Components/Cassette 90.component"
           auval -v aufx Cs90 Dapr
+      - name: Package AU
+        run: |
+          set -euo pipefail
+          bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
           ditto -c -k --sequesterRsrc --keepParent "$bundle" Cassette90-macOS-Universal-AU.zip
       - uses: actions/upload-artifact@v4
         with:
