@@ -70,7 +70,15 @@ jobs:
           bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
           mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
           ditto "$bundle" "$HOME/Library/Audio/Plug-Ins/Components/Cassette 90.component"
-          auval -v aufx Cs90 Dapr
+          set +e
+          auval -v aufx Cs90 Dapr 2>&1 | tee auval.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            while IFS= read -r line; do
+              echo "::error title=auval::$line"
+            done < auval.log
+          fi
+          exit "$result"
       - name: Package AU
         run: |
           set -euo pipefail
