@@ -51,17 +51,13 @@ jobs:
       - name: Verify AU bundle and universal binary
         run: |
           set -euo pipefail
-          echo "::notice::Artefacts: $(ls 'build/Cassette90_artefacts/Release/' 2>&1 | tr '\n' ' ')"
-          echo "::notice::AU dir: $(ls 'build/Cassette90_artefacts/Release/AU/' 2>&1 | tr '\n' ' ')"
-          echo "::notice::Found components: $(find build -name '*.component' -type d 2>/dev/null | tr '\n' ' ')"
           bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
-          echo "::notice::Bundle exists: $(test -d "$bundle" && echo yes || echo no)"
-          echo "::notice::MacOS dir: $(ls "$bundle/Contents/MacOS/" 2>&1 | tr '\n' ' ')"
           bin="$bundle/Contents/MacOS/Cassette 90"
-          echo "::notice::Bin exists: $(test -f "$bin" && echo yes || echo no)"
-          echo "::notice::File: $(file "$bin" 2>&1)"
-          echo "::notice::Lipo: $(lipo -info "$bin" 2>&1)"
-          lipo -verify_arch arm64 x86_64 "$bin"
+          test -f "$bin"
+          info=$(lipo -info "$bin")
+          echo "$info"
+          echo "$info" | grep -qw arm64
+          echo "$info" | grep -qw x86_64
       - name: Ad-hoc sign AU
         run: |
           set -euo pipefail
