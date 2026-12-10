@@ -1,0 +1,67 @@
+name: Cassette 90 — native builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows-vst3:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure x64
+        run: cmake -S . -B build -A x64
+      - name: Build and test
+        run: |
+          cmake --build build --config Release --parallel 2 --target Cassette90DSPTests Cassette90_VST3
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Verify architecture and package complete bundle
+        shell: pwsh
+        run: |
+          $bundle = 'build/Cassette90_artefacts/Release/VST3/Cassette 90.vst3'
+          $bin = Join-Path $bundle 'Contents/x86_64-win/Cassette 90.vst3'
+          if (!(Test-Path $bin -PathType Leaf)) { throw "Missing VST3 binary" }
+          $stream = [System.IO.File]::OpenRead((Resolve-Path $bin).Path)
+          $reader = [System.IO.BinaryReader]::new($stream)
+          try {
+            $stream.Position = 0x3c
+            $pe = $reader.ReadInt32()
+            $stream.Position = $pe
+            if ($reader.ReadUInt32() -ne 0x4550) { throw 'Invalid PE signature' }
+            if ($reader.ReadUInt16() -ne 0x8664) { throw 'Not AMD64' }
+          } finally { $reader.Dispose() }
+          Compress-Archive -LiteralPath $bundle -DestinationPath 'Cassette90-Windows-x64-VST3.zip'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cassette90-Windows-x64-VST3
+          path: Cassette90-Windows-x64-VST3.zip
+          if-no-files-found: error
+  macos-au:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure universal
+        run: cmake -S . -B build -G Xcode '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - name: Build and test
+        run: |
+          cmake --build build --config Release --parallel 2 --target Cassette90DSPTests Cassette90_AU
+          ctest --test-dir build -C Release --output-on-failure
+      - name: Verify universal AU and validate
+        run: |
+          set -euo pipefail
+          bundle='build/Cassette90_artefacts/Release/AU/Cassette 90.component'
+          bin="$bundle/Contents/MacOS/Cassette 90"
+          test -f "$bin"
+          lipo -verify_arch arm64 x86_64 "$bin"
+          codesign --force --deep --sign - "$bundle"
+          mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+          ditto "$bundle" "$HOME/Library/Audio/Plug-Ins/Components/Cassette 90.component"
+          auval -v aufx Cs90 Dapr
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" Cassette90-macOS-Universal-AU.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cassette90-macOS-Universal-AU
+          path: Cassette90-macOS-Universal-AU.zip
+          if-no-files-found: error
